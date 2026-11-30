@@ -1,0 +1,140 @@
+.cc-advent {
+  --cc-lavender: #dbc9fa;
+  --cc-text: #fff9e9;
+  --cc-muted: #e0ecdf;
+  --cc-gold: #ffdb8e;
+  background-color: #112d23;
+  background-image: linear-gradient(180deg, #0a251dee, #0a251d90 30%, #0a251d16 68%),
+                    linear-gradient(90deg, transparent 20%, #112d23 43%),
+                    url("creativecrafts-ramka-wnetrze.webp");
+  background-position: center, center, left center;
+  background-size: cover, cover, auto 100%;
+  background-repeat: no-repeat;
+  border-color: #527665;
+  box-shadow: 0 24px 64px #112e2830;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+}
+.cc-advent__intro { position: relative; min-height: 300px; }
+.cc-advent .cc-advent__brand span { color: #d6ebce; }
+.cc-advent h2 span { color: var(--cc-gold); }
+.cc-advent h2, .cc-advent .cc-advent__lead { text-shadow: 0 2px 10px #081e15c9; }
+.cc-advent__stars {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--cc-gold);
+  font-size: 22px;
+  letter-spacing: .18em;
+  line-height: 1;
+  text-shadow: 0 1px 12px #ffd4807a;
+}
+.cc-advent__stars span { font-size: 14px; vertical-align: 4px; }
+.cc-advent__trees {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: end;
+  gap: 1px;
+}
+.cc-advent__trees span {
+  --tree-size: 25px;
+  width: var(--tree-size);
+  height: calc(var(--tree-size) * 1.32);
+  background: linear-gradient(155deg, #eef7e8 6%, #a7cfb4 33%, #609889 52%, #286456 84%);
+  clip-path: polygon(50% 0, 75% 36%, 64% 36%, 87% 66%, 75% 66%, 100% 92%, 58% 92%, 58% 100%, 42% 100%, 42% 92%, 0 92%, 25% 66%, 13% 66%, 36% 36%, 25% 36%);
+}
+.cc-advent__trees span:nth-child(2) { --tree-size: 42px; }
+.cc-advent__trees span:nth-child(3) { --tree-size: 32px; }
+.cc-advent__heading p { color: #d5efce; }
+.cc-advent__frame {
+  background: linear-gradient(145deg, #739683, #263d34 35%, #182b25 76%, #739683);
+  border-color: #8aaa99;
+  box-shadow: 0 13px 32px #081a13b0, inset 0 0 0 3px #263930;
+}
+.cc-advent__doors {
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 0;
+  padding: clamp(4px, .7vw, 9px);
+  border-top-color: #ffdc8e;
+  background: #112c24;
+  box-shadow: inset 0 10px 18px -15px #ffdc8e;
+}
+.cc-advent .cc-advent__door {
+  grid-column: span 4;
+  min-height: clamp(64px, 6.25vw, 90px);
+  max-height: none;
+  aspect-ratio: auto;
+  margin: 5px clamp(2px, .43vw, 6px);
+  overflow: visible;
+  background: linear-gradient(155deg, #315848, #1a3930 72%);
+  color: #f4f7eb;
+  border-color: #5d8670;
+  box-shadow: inset 0 1px #ffffff2b, inset 0 -4px #0a261d83;
+}
+.cc-advent .cc-advent__door::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -2px;
+  height: 12px;
+  border-radius: 5px 5px 0 0;
+  background: radial-gradient(ellipse 21% 72% at 12% 19%, #f9f9ff 95%, transparent),
+              radial-gradient(ellipse 23% 71% at 40% 16%, #edf8f2 95%, transparent),
+              radial-gradient(ellipse 18% 64% at 66% 13%, #f9fbfa 95%, transparent),
+              radial-gradient(ellipse 25% 66% at 89% 14%, #d8eee4 95%, transparent);
+  pointer-events: none;
+}
+.cc-advent .cc-advent__door:nth-child(3n)::before { transform: scaleX(-1); height: 9px; }
+.cc-advent .cc-advent__door:nth-child(n+19) { grid-column: span 3; }
+.cc-advent .cc-advent__door:hover { background: #356856; border-color: #b6e1c7; }
+.cc-advent .cc-advent__door[data-state="past"] { background: #182f28; color: #b2cebe; border-color: #426558; }
+.cc-advent .cc-advent__door[data-state="past"]:hover { border-color: #91b9a5; }
+.cc-advent .cc-advent__door[data-state="past"]::before { opacity: .57; }
+.cc-advent .cc-advent__door[data-state="today"] {
+  background: linear-gradient(145deg, #f4ebff, #c6a8ed);
+  color: #312047;
+  border-color: #f4e8ff;
+  box-shadow: 0 0 16px #cca6ff78, inset 0 -4px #6e40b038;
+}
+.cc-advent .cc-advent__door[data-state="today"]:hover { background: #f2e6ff; }
+.cc-advent .cc-advent__door[data-day="24"] {
+  grid-column: span 9;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #fff2be, #e9bf64 51%, #d59b3c);
+  border-color: #ffebaa;
+  color: #3e260c;
+  box-shadow: inset 0 -4px #8f541846, 0 0 14px #ffcd665e;
+}
+.cc-advent .cc-advent__door[data-day="24"]::before { opacity: 1; }
+.cc-advent .cc-advent__door[data-day="24"]:hover { background: #ffe3a3; border-color: #fff5ce; }
+.cc-advent .cc-advent__door[data-day="24"][data-state="today"] { box-shadow: 0 0 18px #ffd76cca, inset 0 -4px #8f541846; }
+.cc-advent .cc-advent__door[data-day="24"] .cc-advent__number { font-size: clamp(24px, 3.1vw, 43px); }
+.cc-advent .cc-advent__door[data-day="24"] .cc-advent__mark { display: none; }
+.cc-advent__eve { font-size: clamp(10px, 1.15vw, 14px); font-weight: 800; white-space: nowrap; }
+.cc-advent .cc-advent__dialog { background: #17382d; border-color: #749a83; }
+.cc-advent .cc-advent__close { background: #264a3d; border-color: #749a83; color: var(--cc-text); }
+.cc-advent .cc-advent__coupon { border-color: #8eb290; }
+.cc-advent .cc-advent__note { text-shadow: 0 1px 5px #081e15; }
+@media (max-width: 780px) {
+  .cc-advent {
+    grid-template-columns: minmax(0, 1fr);
+    background-image: linear-gradient(90deg, #102d23f5 15%, #102d23a3 53%, transparent),
+                      linear-gradient(180deg, #102d234f, #102f24 275px),
+                      url("creativecrafts-ramka-wnetrze.webp");
+    background-position: left top, left top, right top;
+    background-size: 100% 100%, 100% 100%, auto 270px;
+    background-repeat: no-repeat;
+  }
+  .cc-advent__intro { min-height: 122px; }
+  .cc-advent__trees { bottom: 0; left: auto; right: 0; transform: scale(.65); transform-origin: bottom right; }
+  .cc-advent .cc-advent__lead { padding-right: 65px; }
+}
+@media (max-width: 540px) {
+  .cc-advent .cc-advent__door:nth-child(-n+20) { grid-column: span 6; }
+  .cc-advent .cc-advent__door:nth-child(n+21) { grid-column: span 4; }
+  .cc-advent .cc-advent__door[data-day="24"] { grid-column: span 12; }
+  .cc-advent .cc-advent__door { min-height: 50px; }
+}

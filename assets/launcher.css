@@ -1,0 +1,117 @@
+.cc-advent-launcher {
+  --cc-launcher-offset: 26px;
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(var(--cc-launcher-offset) + env(safe-area-inset-bottom));
+  translate: 0 var(--cc-launcher-lift, 0px);
+  transition: translate 160ms ease;
+  width: 51px;
+  height: 51px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  border: 1px solid #8dae93;
+  border-radius: 50%;
+  background: #164130;
+  color: #ffdf94;
+  text-decoration: none;
+  box-shadow: 0 5px 18px #091d1a55;
+}
+.cc-advent-launcher:hover, .cc-advent-launcher:focus-visible {
+  color: #ffebbf;
+  background: #20553e;
+}
+.cc-advent-launcher:focus-visible {
+  outline: 2px solid #ffdf94;
+  outline-offset: 3px;
+}
+.cc-advent-launcher__gift {
+  position: relative;
+  width: 22px;
+  height: 15px;
+  margin-top: 7px;
+  border: 2px solid currentColor;
+  border-radius: 2px 2px 4px 4px;
+  background: linear-gradient(90deg, transparent 45%, currentColor 45% 55%, transparent 55%);
+}
+.cc-advent-launcher__gift::before,
+.cc-advent-launcher__gift::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  top: -8px;
+}
+.cc-advent-launcher__gift::before { left: 2px; transform: rotate(24deg); border-radius: 65% 65% 10% 65%; }
+.cc-advent-launcher__gift::after { right: 2px; transform: rotate(-24deg); border-radius: 65% 65% 65% 10%; }
+.cc-advent-launcher__gift i {
+  position: absolute;
+  inset: 2px -4px auto;
+  border-top: 2px solid currentColor;
+}
+.cc-advent-launcher__label {
+  position: absolute;
+  right: calc(100% + 9px);
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #133327;
+  color: #fff6df;
+  font: 600 13px/1.5 system-ui, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+.cc-advent-launcher:focus-visible .cc-advent-launcher__label { opacity: 1; }
+@media (hover: hover) {
+  .cc-advent-launcher:hover .cc-advent-launcher__label { opacity: 1; }
+}
+
+#ccmd > .cc-advent-launcher { position: absolute; z-index: 8; }
+
+/* In Odkrywaj the tab stays inside the full-screen product view. */
+.cc-advent-launcher.cc-advent-launcher--edge {
+  --cc-launcher-edge-text: #fff0c1;
+  box-sizing: border-box;
+  right: 0;
+  top: 46%;
+  bottom: auto;
+  translate: 0 -50%;
+  transition: none;
+  width: calc(42px + env(safe-area-inset-right));
+  height: auto;
+  padding: 12px env(safe-area-inset-right) 12px 0;
+  grid-auto-flow: row;
+  gap: 8px;
+  border-right: 0;
+  border-radius: 9px 0 0 9px;
+  background: #164130;
+  color: var(--cc-launcher-edge-text);
+}
+.cc-advent-launcher--edge:focus-visible { outline-offset: -4px; }
+.cc-advent-launcher--edge .cc-advent-launcher__gift {
+  box-sizing: border-box;
+  display: block;
+  width: 18px;
+  height: 13px;
+  margin-top: 5px;
+}
+.cc-advent-launcher--edge .cc-advent-launcher__gift::before,
+.cc-advent-launcher--edge .cc-advent-launcher__gift::after { width: 6px; }
+.cc-advent-launcher--edge .cc-advent-launcher__label,
+.cc-advent-launcher--edge .cc-advent-launcher__gift,
+#ccmd > .cc-advent-launcher--edge .cc-advent-launcher__label,
+#ccmd > .cc-advent-launcher--edge .cc-advent-launcher__gift {
+  color: var(--cc-launcher-edge-text);
+}
+.cc-advent-launcher--edge .cc-advent-launcher__label {
+  position: static;
+  writing-mode: vertical-rl;
+  padding: 0;
+  background: none;
+  font: 700 14px/1.1 system-ui, sans-serif;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-advent-launcher { transition: none; }
+}
